@@ -126,7 +126,10 @@ def main():
     parser.add_argument("--output-dir", default=Path("results"), type=Path)
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--lexical-only", action="store_true")
+    parser.add_argument("--semantic", action="store_true")
     args = parser.parse_args()
+    if args.semantic and args.lexical_only:
+        parser.error("--semantic and --lexical-only cannot be combined.")
     train, test, missing_titles = get_dataset(args.data_dir, args.download)
     print(f"Train: {len(train):,} pairs. Test: {len(test):,} pairs.", flush=True)
     train_features, test_features = feature_frames(train, test)
@@ -143,6 +146,16 @@ def main():
         ranker.fit(pool)
         predictions["catboost_ranker"] = ranker.predict(test_features, thread_count=4)
 
+    if args.semantic:
+        from semantic import (LOW_OVERLAP_LIMIT, MAX_TOKENS, MODEL_FILE, MODEL_ID, MODEL_REVISION,
+                              RRF_K, overlap_slices, reciprocal_rank_fusion, semantic_scores)
+
+        dense = semantic_scores(test)
+        predictions["minilm"] = dense
+        for baseline in ("bm25", "catboost_ranker"):
+            predictions[f"{baseline}_minilm_rrf"] = reciprocal_rank_fusion(
+                test["query_id"], predictions[baseline], dense)
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     metrics, per_query = {}, {}
     for method, scores in predictions.items():
@@ -155,6 +168,20 @@ def main():
         "overlapping_query_texts": len(set(train["query"].map(tokenize)) & set(test["query"].map(tokenize))),
         "metrics": metrics,
     }
+    if args.semantic:
+        report["semantic"] = {"model": MODEL_ID, "revision": MODEL_REVISION, "file": MODEL_FILE,
+                              "max_tokens": MAX_TOKENS, "rrf_k": RRF_K,
+                              "low_overlap_limit": LOW_OVERLAP_LIMIT}
+        report["slices"] = {}
+        for label, mask in overlap_slices(test, test_features["coverage"]).items():
+            subset = test.loc[mask]
+            if subset.empty:
+                continue
+            report["slices"][label] = {
+                "queries": int(subset["query_id"].nunique()),
+                "metrics": {method: evaluate(subset, np.asarray(scores)[mask])[0]
+                            for method, scores in predictions.items()},
+            }
     (args.output_dir / "metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     pd.DataFrame(per_query).rename_axis("query_id").to_csv(args.output_dir / "ndcg_by_query.csv")
     print(json.dumps(report, indent=2))

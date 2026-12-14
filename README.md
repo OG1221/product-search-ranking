@@ -31,3 +31,12 @@ python benchmark.py --download
 ```
 
 С `--lexical-only` можно запустить только лексические бейзлайны. Выходные файлы – `results/metrics.json` и `results/ndcg_by_query.csv`.
+
+### Эмбеддинги
+
+Для сравнения с MiniLM установи дополнительные зависимости и запусти бенчмарк с флагом `--semantic`. Эксперимент использует CPU и ONNX-квантование для AVX2. Выходные метрики семантического прогона лучше сохранять в отдельную папку.
+
+```bash
+python -m pip install -r requirements-semantic.txt
+python benchmark.py --download --semantic --output-dir results/semantic
+```
