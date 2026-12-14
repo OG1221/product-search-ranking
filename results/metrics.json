@@ -1,0 +1,30 @@
+{
+  "dataset": "Amazon ESCI Task 1, US locale, official split",
+  "train": {
+    "queries": 20888,
+    "pairs": 419653
+  },
+  "test": {
+    "queries": 8956,
+    "pairs": 181701
+  },
+  "missing_titles": 0,
+  "overlapping_query_texts": 5,
+  "metrics": {
+    "word_overlap": {
+      "ndcg_at_10": 0.6857051434001195,
+      "exact_at_1": 0.6172398392139348,
+      "zero_ideal_queries": 0
+    },
+    "bm25": {
+      "ndcg_at_10": 0.6950757522528626,
+      "exact_at_1": 0.6306386779812416,
+      "zero_ideal_queries": 0
+    },
+    "catboost_ranker": {
+      "ndcg_at_10": 0.7004692871605012,
+      "exact_at_1": 0.6386779812416258,
+      "zero_ideal_queries": 0
+    }
+  }
+}
