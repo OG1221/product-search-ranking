@@ -1,0 +1,125 @@
+{
+  "dataset": "Amazon ESCI Task 1, US locale, official split",
+  "train": {
+    "queries": 20888,
+    "pairs": 419653
+  },
+  "test": {
+    "queries": 8956,
+    "pairs": 181701
+  },
+  "missing_titles": 0,
+  "overlapping_query_texts": 5,
+  "metrics": {
+    "word_overlap": {
+      "ndcg_at_10": 0.6857051434001195,
+      "exact_at_1": 0.6172398392139348,
+      "zero_ideal_queries": 0
+    },
+    "bm25": {
+      "ndcg_at_10": 0.6950757522528626,
+      "exact_at_1": 0.6306386779812416,
+      "zero_ideal_queries": 0
+    },
+    "catboost_ranker": {
+      "ndcg_at_10": 0.7004692871605012,
+      "exact_at_1": 0.6386779812416258,
+      "zero_ideal_queries": 0
+    },
+    "minilm": {
+      "ndcg_at_10": 0.7078844518341584,
+      "exact_at_1": 0.6399062081286289,
+      "zero_ideal_queries": 0
+    },
+    "bm25_minilm_rrf": {
+      "ndcg_at_10": 0.711227282920236,
+      "exact_at_1": 0.6526351049575704,
+      "zero_ideal_queries": 0
+    },
+    "catboost_ranker_minilm_rrf": {
+      "ndcg_at_10": 0.7141713892894916,
+      "exact_at_1": 0.6572130415364001,
+      "zero_ideal_queries": 0
+    }
+  },
+  "semantic": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "d83dd3760b5bfe921f2fe125446b17bf0b7eda8c",
+    "file": "onnx/model_quint8_avx2.onnx",
+    "max_tokens": 64,
+    "rrf_k": 60,
+    "low_overlap_limit": 0.5
+  },
+  "slices": {
+    "low_overlap": {
+      "queries": 2350,
+      "metrics": {
+        "word_overlap": {
+          "ndcg_at_10": 0.5604967260356806,
+          "exact_at_1": 0.3148936170212766,
+          "zero_ideal_queries": 0
+        },
+        "bm25": {
+          "ndcg_at_10": 0.5743415366226283,
+          "exact_at_1": 0.3497872340425532,
+          "zero_ideal_queries": 0
+        },
+        "catboost_ranker": {
+          "ndcg_at_10": 0.5846196783414856,
+          "exact_at_1": 0.3680851063829787,
+          "zero_ideal_queries": 0
+        },
+        "minilm": {
+          "ndcg_at_10": 0.6318622917692518,
+          "exact_at_1": 0.45063829787234044,
+          "zero_ideal_queries": 0
+        },
+        "bm25_minilm_rrf": {
+          "ndcg_at_10": 0.6135298620237477,
+          "exact_at_1": 0.41702127659574467,
+          "zero_ideal_queries": 0
+        },
+        "catboost_ranker_minilm_rrf": {
+          "ndcg_at_10": 0.6184165000720772,
+          "exact_at_1": 0.43361702127659574,
+          "zero_ideal_queries": 0
+        }
+      }
+    },
+    "higher_overlap": {
+      "queries": 6605,
+      "metrics": {
+        "word_overlap": {
+          "ndcg_at_10": 0.7302055954742802,
+          "exact_at_1": 0.7249053747161242,
+          "zero_ideal_queries": 0
+        },
+        "bm25": {
+          "ndcg_at_10": 0.7379857420308041,
+          "exact_at_1": 0.7306585919757759,
+          "zero_ideal_queries": 0
+        },
+        "catboost_ranker": {
+          "ndcg_at_10": 0.7416421940510155,
+          "exact_at_1": 0.7350492051476154,
+          "zero_ideal_queries": 0
+        },
+        "minilm": {
+          "ndcg_at_10": 0.7348882308809964,
+          "exact_at_1": 0.7073429220287661,
+          "zero_ideal_queries": 0
+        },
+        "bm25_minilm_rrf": {
+          "ndcg_at_10": 0.7459434322600795,
+          "exact_at_1": 0.7365632096896291,
+          "zero_ideal_queries": 0
+        },
+        "catboost_ranker_minilm_rrf": {
+          "ndcg_at_10": 0.7481968489488731,
+          "exact_at_1": 0.7368660105980318,
+          "zero_ideal_queries": 0
+        }
+      }
+    }
+  }
+}
